@@ -1,5 +1,5 @@
 import React from "react";
-import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import { HashRouter, Navigate, Route, Routes } from "react-router-dom";
 import { SecurityDataProvider } from "./context/SecurityDataContext";
 import { Layout } from "./components/Layout";
 import { OverviewPage } from "./pages/OverviewPage";
@@ -13,7 +13,7 @@ import { SettingsPage } from "./pages/SettingsPage";
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <HashRouter>
       <SecurityDataProvider>
         <Layout>
           <Routes>
@@ -29,6 +29,6 @@ export default function App() {
           </Routes>
         </Layout>
       </SecurityDataProvider>
-    </BrowserRouter>
+    </HashRouter>
   );
 }

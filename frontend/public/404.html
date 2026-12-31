@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Redirecting — SubGuard</title>
+    <meta http-equiv="refresh" content="0; url=/SubGuard/" />
+    <script>
+      (function () {
+        var base = "/SubGuard/";
+        var path = window.location.pathname;
+        var sub = path.indexOf(base) === 0 ? path.slice(base.length) : "";
+        var clean = sub.replace(/^\/+/, "");
+        var target = clean ? base + "#/" + clean : base;
+        window.location.replace(target + window.location.search + window.location.hash);
+      })();
+    </script>
+  </head>
+  <body>
+    <p>Redirecting to <a href="/SubGuard/">SubGuard</a>...</p>
+  </body>
+</html>
