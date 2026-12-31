@@ -1,0 +1,123 @@
+# SubGuard configuration
+# All detection thresholds, gap windows, minimum charge counts, and essential
+# keywords live in this file — never hardcoded inside backend/engine/.
+
+normalization:
+  strip_prefixes:
+    - "UPI/"
+    - "UPI-"
+    - "UPI "
+    - "POS/"
+    - "POS-"
+    - "POS "
+    - "AUTOPAY/"
+    - "AUTOPAY-"
+    - "AUTOPAY "
+    - "BBPS/"
+    - "BBPS-"
+    - "BBPS "
+    - "NEFT/"
+    - "NEFT-"
+    - "NEFT "
+    - "IMPS/"
+    - "IMPS-"
+    - "IMPS "
+    - "ECS/"
+    - "ECS-"
+    - "ECS "
+    - "ACH/"
+    - "ACH-"
+    - "ACH "
+  strip_domains:
+    - ".co.in"
+    - ".com"
+    - ".in"
+    - ".io"
+    - ".net"
+    - ".org"
+
+recurrence:
+  min_occurrences: 3
+  # Max allowed deviation of any charge from the median amount (percentage, integer)
+  amount_tolerance_pct: 5
+  # Minimum percentage of consecutive date gaps that must fit the detected cycle
+  min_matching_gap_pct: 80
+  # Allowed recurring cycle windows in days
+  cycles:
+    weekly:
+      target_days: 7
+      tolerance_days: 2
+    monthly:
+      target_days: 30
+      tolerance_days: 4
+    yearly:
+      target_days: 365
+      tolerance_days: 10
+
+price_hike:
+  # Minimum charges needed to compare latest amount vs median of earlier charges
+  min_occurrences: 3
+  # Flag when latest charge is strictly above this percentage over earlier median
+  min_increase_pct: 15
+  # Minimum absolute increase in integer paise (Rs 10.00) to avoid tiny rounding noise
+  min_increase_paise: 1000
+  # Require regular billing gaps so unrelated one-off retail orders are not flagged
+  require_regular_gaps: true
+
+trial_trap:
+  # Can detect right after conversion (initial tiny charge + first larger charge)
+  min_occurrences: 2
+  # Maximum total charges for a merchant to still be treated as "new"
+  max_new_merchant_charges: 3
+  # First charge must be <= this cap in integer paise (Rs 50.00)
+  max_initial_amount_paise: 5000
+  # Second charge must be at least this many times the initial charge
+  min_jump_multiplier: 5
+  # Second charge must be at least this amount in integer paise (Rs 100.00)
+  min_converted_amount_paise: 10000
+  # Allowed day window between initial charge and larger charge (~7 days with tolerance)
+  min_trial_days: 3
+  max_trial_days: 14
+  # Assumed monthly renewal interval (days) when estimating next charge after conversion
+  assumed_renewal_days: 30
+
+suspicious:
+  # Sharp unexplained jump from an unknown merchant (never called "fraud")
+  min_occurrences: 3
+  min_increase_pct: 150
+  min_increase_paise: 10000
+  known_merchants:
+    - "netflix"
+    - "spotify"
+    - "amazon prime"
+    - "hotstar"
+    - "disney+ hotstar"
+    - "youtube"
+    - "apple"
+    - "google"
+    - "microsoft"
+    - "adobe"
+    - "jio"
+    - "airtel"
+
+essentials:
+  # Essential bill keywords (matched on word boundaries after normalization)
+  keywords:
+    - "rent"
+    - "electricity"
+    - "bescom"
+    - "power"
+    - "broadband"
+    - "wifi"
+    - "fiber"
+    - "internet"
+    - "insurance"
+    - "lic"
+    - "emi"
+    - "loan"
+    - "mortgage"
+    - "water bill"
+    - "gas bill"
+    - "utility"
+  # Small/normal amount changes on essentials (percentage) are not flagged
+  small_change_tolerance_pct: 40
