@@ -6,13 +6,19 @@ __pycache__/
 venv/
 env/
 .pytest_cache/
+.ruff_cache/
 .coverage
 htmlcov/
+instance/
 
-# Environment and local database
+# Environment, secrets, backups, and local database
 .env
 .env.*
 !.env.example
+*.pem
+*.key
+*.bak
+*_backup/
 *.db
 *.sqlite
 *.sqlite3
