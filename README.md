@@ -183,7 +183,7 @@ Always run Python tests using the virtual environment interpreter:
 .\.venv\Scripts\python.exe scripts\generate_test_report.py
 ```
 
-Latest verified results: **224/224 pytest tests passing (100.0%)** and **16/16 (100.0%)** synthetic evaluation hits with `0` misses and `0` false flags on both `transactions_clean.csv` and `transactions_messy.csv`. See [docs/VALIDATION_REPORT.md](docs/VALIDATION_REPORT.md) and [docs/TEST_REPORT.md](docs/TEST_REPORT.md).
+Latest verified results: **224/224 pytest tests passing (100.0%)** and **16/16 (100.0%)** synthetic evaluation hits with `0` misses and `0` false flags on both `transactions_clean.csv` and `transactions_messy.csv`. See [docs/VALIDATION_REPORT.md](docs/VALIDATION_REPORT.md) (or generate a local `docs/TEST_REPORT.md` using `scripts\generate_test_report.py`).
 
 ---
 
