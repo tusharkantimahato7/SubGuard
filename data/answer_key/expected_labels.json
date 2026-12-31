@@ -1,0 +1,168 @@
+{
+  "metadata": {
+    "synthetic": true,
+    "seed": 42,
+    "date_range": {
+      "start": "2026-07-01",
+      "end": "2026-12-31"
+    },
+    "row_count": 106,
+    "datasets": [
+      "data/sample/transactions_clean.csv",
+      "data/sample/transactions_messy.csv"
+    ]
+  },
+  "merchants": {
+    "netflix": {
+      "clean_name": "Netflix",
+      "expected_label": "subscription",
+      "notes": "Steady monthly subscription: Rs 149 x 6 months.",
+      "messy_examples": [
+        "NETFLIX.COM*8823",
+        "UPI-NETFLIX.COM*4190",
+        "AUTOPAY NETFLIX*7712"
+      ]
+    },
+    "spotify": {
+      "clean_name": "Spotify",
+      "expected_label": "price_hike",
+      "notes": "Recurring subscription price hike: Rs 119 (4 months) -> Rs 179 (2 months).",
+      "messy_examples": [
+        "SPOTIFY*1029",
+        "UPI/SPOTIFY*8841",
+        "SPOTIFY.COM*5520"
+      ]
+    },
+    "zylosync app": {
+      "clean_name": "ZyloSync App",
+      "expected_label": "suspicious",
+      "notes": "Sharp unexplained jump from unknown app: Rs 99 (4 months) -> Rs 299 (2 months).",
+      "messy_examples": [
+        "ZYLOSYNC APP*3104",
+        "UPI-ZYLOSYNC APP*7821",
+        "ZYLOSYNC APP.COM*4490"
+      ]
+    },
+    "focuscraft pro": {
+      "clean_name": "FocusCraft Pro",
+      "expected_label": "trial_trap",
+      "notes": "Free-trial trap: Rs 2 initial charge followed 7 days later by Rs 499.",
+      "messy_examples": [
+        "FOCUSCRAFT PRO*1102",
+        "UPI/FOCUSCRAFT PRO*8874"
+      ]
+    },
+    "bescom electricity": {
+      "clean_name": "BESCOM Electricity",
+      "expected_label": "essential",
+      "notes": "Essential utility: monthly electricity bill with varying amounts (Rs 1310-1940).",
+      "messy_examples": [
+        "BBPS BESCOM ELECTRICITY*401",
+        "UPI-BESCOM ELECTRICITY 992",
+        "BESCOM ELECTRICITY*118"
+      ]
+    },
+    "house rent": {
+      "clean_name": "House Rent",
+      "expected_label": "essential",
+      "notes": "Essential bill: fixed monthly rent of Rs 12000 x 6 months.",
+      "messy_examples": [
+        "NEFT HOUSE RENT 7001",
+        "UPI/HOUSE RENT*8002",
+        "NEFT HOUSE RENT 9003"
+      ]
+    },
+    "airtel broadband": {
+      "clean_name": "Airtel Broadband",
+      "expected_label": "essential",
+      "notes": "Essential utility: fixed monthly broadband bill of Rs 799 x 6 months.",
+      "messy_examples": [
+        "AIRTEL BROADBAND*7712",
+        "BBPS AIRTEL BROADBAND 441",
+        "UPI-AIRTEL BROADBAND*209"
+      ]
+    },
+    "swiggy": {
+      "clean_name": "Swiggy",
+      "expected_label": "not_subscription",
+      "notes": "Frequent food orders (18x) with irregular gaps and varying amounts.",
+      "messy_examples": [
+        "UPI-SWIGGY #4611",
+        "UPI/SWIGGY #7924",
+        "UPI-SWIGGY*2674"
+      ]
+    },
+    "zomato": {
+      "clean_name": "Zomato",
+      "expected_label": "not_subscription",
+      "notes": "Frequent food orders (14x) with irregular gaps and varying amounts.",
+      "messy_examples": [
+        "UPI-ZOMATO 9837",
+        "UPI-ZOMATO #2832",
+        "UPI/ZOMATO*2290"
+      ]
+    },
+    "amazon": {
+      "clean_name": "Amazon",
+      "expected_label": "not_subscription",
+      "notes": "Irregular shopping orders (10x) with varying amounts.",
+      "messy_examples": [
+        "UPI/AMAZON*2528",
+        "POS AMAZON.COM #4502",
+        "POS AMAZON #7396"
+      ]
+    },
+    "blinkit": {
+      "clean_name": "Blinkit",
+      "expected_label": "not_subscription",
+      "notes": "Irregular grocery orders (12x) with varying amounts.",
+      "messy_examples": [
+        "BLINKIT #9288",
+        "UPI/BLINKIT #7054",
+        "BLINKIT*9666"
+      ]
+    },
+    "uber": {
+      "clean_name": "Uber",
+      "expected_label": "not_subscription",
+      "notes": "Irregular rides (10x) with varying amounts.",
+      "messy_examples": [
+        "UPI/UBER.COM*4644",
+        "POS UBER*4652",
+        "POS UBER.COM*5564"
+      ]
+    },
+    "decathlon": {
+      "clean_name": "Decathlon",
+      "expected_label": "not_enough_data",
+      "notes": "Single one-off purchase (1 charge only).",
+      "messy_examples": [
+        "POS DECATHLON*8812"
+      ]
+    },
+    "apollo pharmacy": {
+      "clean_name": "Apollo Pharmacy",
+      "expected_label": "not_enough_data",
+      "notes": "Single one-off purchase (1 charge only).",
+      "messy_examples": [
+        "UPI-APOLLO PHARMACY*3301"
+      ]
+    },
+    "bookmyshow": {
+      "clean_name": "BookMyShow",
+      "expected_label": "not_enough_data",
+      "notes": "Single one-off purchase (1 charge only).",
+      "messy_examples": [
+        "BOOKMYSHOW.COM*19204"
+      ]
+    },
+    "croma": {
+      "clean_name": "Croma",
+      "expected_label": "not_enough_data",
+      "notes": "Single one-off purchase (1 charge only).",
+      "messy_examples": [
+        "POS CROMA*5501"
+      ]
+    }
+  }
+}

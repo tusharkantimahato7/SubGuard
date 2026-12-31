@@ -1,0 +1,107 @@
+date,merchant,amount,payment_type
+2026-07-01,House Rent,12000.00,NetBanking
+2026-07-01,Zomato,393.00,UPI
+2026-07-03,Blinkit,222.00,UPI
+2026-07-05,Netflix,149.00,UPI AutoPay
+2026-07-07,Swiggy,682.00,UPI
+2026-07-07,Uber,150.00,Credit Card
+2026-07-08,Airtel Broadband,799.00,UPI AutoPay
+2026-07-08,Swiggy,768.00,Credit Card
+2026-07-09,Swiggy,449.00,UPI
+2026-07-10,BESCOM Electricity,1420.00,UPI
+2026-07-12,Spotify,119.00,Credit Card
+2026-07-18,ZyloSync App,99.00,Debit Card
+2026-07-19,Blinkit,255.00,UPI
+2026-07-20,Amazon,2503.00,Credit Card
+2026-07-23,Swiggy,554.00,UPI
+2026-07-24,Swiggy,635.00,UPI
+2026-07-27,Swiggy,798.00,Credit Card
+2026-07-28,Zomato,190.00,Debit Card
+2026-07-29,Swiggy,398.00,Credit Card
+2026-08-01,House Rent,12000.00,NetBanking
+2026-08-03,Blinkit,281.00,UPI
+2026-08-05,Amazon,930.00,UPI
+2026-08-05,Netflix,149.00,UPI AutoPay
+2026-08-05,Swiggy,449.00,Credit Card
+2026-08-08,Airtel Broadband,799.00,UPI AutoPay
+2026-08-10,Uber,330.00,Credit Card
+2026-08-10,Zomato,504.00,UPI
+2026-08-11,BESCOM Electricity,1685.00,UPI
+2026-08-11,Uber,432.00,UPI
+2026-08-12,Spotify,119.00,Credit Card
+2026-08-15,Uber,237.00,Credit Card
+2026-08-15,Zomato,687.00,UPI
+2026-08-16,Amazon,489.00,Credit Card
+2026-08-18,ZyloSync App,99.00,Debit Card
+2026-08-22,Decathlon,1899.00,Credit Card
+2026-08-25,Swiggy,379.00,Credit Card
+2026-08-27,Swiggy,415.00,UPI
+2026-08-29,Swiggy,735.00,UPI
+2026-09-01,House Rent,12000.00,NetBanking
+2026-09-01,Swiggy,488.00,Credit Card
+2026-09-02,Amazon,3460.00,UPI
+2026-09-02,Uber,109.00,UPI
+2026-09-04,Netflix,149.00,UPI AutoPay
+2026-09-06,Blinkit,426.00,UPI
+2026-09-06,Zomato,676.00,UPI
+2026-09-07,Uber,150.00,Credit Card
+2026-09-08,Airtel Broadband,799.00,UPI AutoPay
+2026-09-09,Swiggy,487.00,UPI
+2026-09-10,Amazon,1026.00,UPI
+2026-09-10,BESCOM Electricity,1940.00,UPI
+2026-09-12,Spotify,119.00,Credit Card
+2026-09-14,Apollo Pharmacy,465.00,UPI
+2026-09-14,Zomato,395.00,Debit Card
+2026-09-15,Blinkit,279.00,UPI
+2026-09-15,Zomato,652.00,UPI
+2026-09-17,ZyloSync App,99.00,Debit Card
+2026-09-19,Blinkit,390.00,UPI
+2026-09-24,Uber,356.00,UPI
+2026-10-01,House Rent,12000.00,NetBanking
+2026-10-05,Netflix,149.00,UPI AutoPay
+2026-10-08,Airtel Broadband,799.00,UPI AutoPay
+2026-10-10,BESCOM Electricity,1530.00,UPI
+2026-10-10,Blinkit,553.00,UPI
+2026-10-12,Spotify,119.00,Credit Card
+2026-10-14,Uber,457.00,Credit Card
+2026-10-17,Amazon,3312.00,UPI
+2026-10-17,Swiggy,436.00,UPI
+2026-10-18,ZyloSync App,99.00,Debit Card
+2026-10-20,Zomato,211.00,UPI
+2026-10-22,Amazon,2424.00,Credit Card
+2026-10-23,Amazon,2686.00,Credit Card
+2026-10-25,Zomato,250.00,UPI
+2026-10-26,Blinkit,388.00,UPI
+2026-10-27,Amazon,2582.00,Credit Card
+2026-10-27,BookMyShow,640.00,UPI
+2026-11-01,House Rent,12000.00,NetBanking
+2026-11-05,Netflix,149.00,UPI AutoPay
+2026-11-06,Zomato,716.00,UPI
+2026-11-07,Zomato,325.00,Debit Card
+2026-11-08,Airtel Broadband,799.00,UPI AutoPay
+2026-11-10,BESCOM Electricity,1310.00,UPI
+2026-11-12,Spotify,179.00,Credit Card
+2026-11-15,Amazon,2941.00,UPI
+2026-11-17,Swiggy,573.00,Credit Card
+2026-11-18,ZyloSync App,299.00,Debit Card
+2026-11-22,Blinkit,129.00,UPI
+2026-11-29,Croma,4299.00,Credit Card
+2026-11-29,Swiggy,258.00,UPI
+2026-12-01,House Rent,12000.00,NetBanking
+2026-12-03,Zomato,286.00,UPI
+2026-12-04,FocusCraft Pro,2.00,UPI AutoPay
+2026-12-05,Netflix,149.00,UPI AutoPay
+2026-12-07,Blinkit,498.00,UPI
+2026-12-08,Airtel Broadband,799.00,UPI AutoPay
+2026-12-08,Zomato,610.00,Debit Card
+2026-12-10,BESCOM Electricity,1495.00,UPI
+2026-12-11,FocusCraft Pro,499.00,UPI AutoPay
+2026-12-11,Swiggy,597.00,UPI
+2026-12-11,Zomato,602.00,Debit Card
+2026-12-12,Spotify,179.00,Credit Card
+2026-12-13,Blinkit,493.00,UPI
+2026-12-18,ZyloSync App,299.00,Debit Card
+2026-12-19,Blinkit,225.00,UPI
+2026-12-19,Uber,130.00,Credit Card
+2026-12-21,Swiggy,422.00,UPI
+2026-12-27,Uber,248.00,Credit Card
