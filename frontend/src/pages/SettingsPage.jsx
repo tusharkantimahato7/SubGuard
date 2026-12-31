@@ -1,5 +1,5 @@
 import React from "react";
-import { CheckCircle2, Info, Lock, RefreshCw, Sliders } from "lucide-react";
+import { CheckCircle2, Cpu, Info, Lock, RefreshCw, RotateCcw, Sliders } from "lucide-react";
 import { useSecurityData } from "../context/SecurityDataContext";
 
 const CONFIG_RULES = [
@@ -12,7 +12,14 @@ const CONFIG_RULES = [
 ];
 
 export function SettingsPage() {
-  const { health, busyAction, handleRunAnalysis, handleLoadSampleDataset } = useSecurityData();
+  const {
+    health,
+    isLocalMode,
+    busyAction,
+    handleRunAnalysis,
+    handleLoadSampleDataset,
+    handleResetDemoData,
+  } = useSecurityData();
 
   return (
     <div className="space-y-6">
@@ -45,14 +52,25 @@ export function SettingsPage() {
         <div className="space-y-6">
           <section className="rounded-card border border-line bg-surface p-5 shadow-card">
             <div className="flex items-center justify-between">
-              <h3 className="text-base font-semibold text-ink">Backend connection</h3>
-              <span className="inline-flex items-center gap-1 rounded-md bg-success-soft px-2.5 py-0.5 text-xs font-medium text-success">
-                <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-                {health?.status === "ok" ? "Connected" : "Checking..."}
-              </span>
+              <h3 className="text-base font-semibold text-ink">
+                {isLocalMode ? "Execution engine" : "Backend connection"}
+              </h3>
+              {isLocalMode ? (
+                <span className="inline-flex items-center gap-1 rounded-md border border-accent/25 bg-accent-soft px-2.5 py-0.5 text-xs font-medium text-accent">
+                  <Cpu className="h-3.5 w-3.5" aria-hidden="true" />
+                  Local Browser Mode
+                </span>
+              ) : (
+                <span className="inline-flex items-center gap-1 rounded-md bg-success-soft px-2.5 py-0.5 text-xs font-medium text-success">
+                  <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+                  {health?.status === "ok" ? "Connected" : "Checking..."}
+                </span>
+              )}
             </div>
             <p className="mt-1 text-xs text-muted">
-              Service: <code className="font-mono text-ink">{health?.service || "subguard"}</code>, SQLite integer-paise storage, pure-Python detection engine
+              {isLocalMode
+                ? "Running client-side detection engine (localFirewall.ts) with browser localStorage. Set VITE_API_BASE_URL to connect a remote Flask server."
+                : `Service: ${health?.service || "subguard"}, SQLite integer-paise storage, pure-Python detection engine`}
             </p>
             <div className="mt-4 flex flex-wrap gap-2">
               <button
@@ -63,6 +81,15 @@ export function SettingsPage() {
               >
                 <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
                 Re-run detection now
+              </button>
+              <button
+                type="button"
+                disabled={busyAction}
+                onClick={handleResetDemoData}
+                className="inline-flex h-9 items-center gap-1.5 rounded-control border border-line bg-surface px-3.5 text-xs font-medium text-ink hover:bg-surface-subtle disabled:opacity-50"
+              >
+                <RotateCcw className="h-3.5 w-3.5 text-muted" aria-hidden="true" />
+                Reset Demo Data
               </button>
               <button
                 type="button"

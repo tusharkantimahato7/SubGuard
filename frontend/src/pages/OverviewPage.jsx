@@ -8,6 +8,7 @@ import {
   PiggyBank,
   RefreshCw,
   Repeat,
+  RotateCcw,
   ShieldCheck,
   Upload,
 } from "lucide-react";
@@ -70,6 +71,7 @@ export function OverviewPage() {
     setSelectedSubKey,
     handleRunAnalysis,
     handleLoadSampleDataset,
+    handleResetDemoData,
     handleMarkAlertReviewed,
     refreshAll,
   } = useSecurityData();
@@ -263,6 +265,16 @@ export function OverviewPage() {
           <span className="text-xs text-muted">
             Last updated: {formatTimestamp(analysis?.analyzed_at)}
           </span>
+
+          <button
+            type="button"
+            disabled={busyAction}
+            onClick={handleResetDemoData}
+            className="inline-flex h-9 items-center gap-1.5 rounded-control border border-line bg-surface px-3 text-xs font-medium text-ink hover:bg-surface-subtle disabled:opacity-50"
+          >
+            <RotateCcw className="h-3.5 w-3.5 text-muted" aria-hidden="true" />
+            Reset Demo Data
+          </button>
 
           <button
             type="button"

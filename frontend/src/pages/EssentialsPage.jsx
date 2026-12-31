@@ -20,6 +20,7 @@ export function EssentialsPage() {
     loading,
     busyAction,
     error,
+    isLocalMode,
     subscriptions,
     whitelist,
     setSelectedSubKey,
@@ -73,8 +74,9 @@ export function EssentialsPage() {
           {editingKey ? "Edit essential merchant classification" : "Add essential merchant"}
         </h3>
         <p className="mt-0.5 text-sm text-muted">
-          Adding or editing a merchant persists to SQLite and automatically re-runs security
-          analysis.
+          {isLocalMode
+            ? "Adding or editing a merchant saves to browser storage and automatically re-runs security analysis."
+            : "Adding or editing a merchant persists to SQLite and automatically re-runs security analysis."}
         </p>
 
         <form onSubmit={handleSubmit} className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-12">

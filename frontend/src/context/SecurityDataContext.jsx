@@ -7,7 +7,9 @@ import {
   fetchSubscriptions,
   fetchTransactions,
   fetchWhitelist,
+  getExecutionMode,
   markAlertRead,
+  resetDemoWorkspace,
   runAnalysis,
   uploadTransactionsCsv,
   upsertWhitelist,
@@ -20,6 +22,7 @@ export function SecurityDataProvider({ children }) {
   const [busyAction, setBusyAction] = useState(false);
   const [error, setError] = useState(null);
   const [health, setHealth] = useState(null);
+  const [executionMode, setExecutionMode] = useState(() => getExecutionMode());
   const [analysis, setAnalysis] = useState(null);
   const [subscriptions, setSubscriptions] = useState([]);
   const [alerts, setAlerts] = useState([]);
@@ -49,6 +52,11 @@ export function SecurityDataProvider({ children }) {
     try {
       const healthData = await checkHealth();
       setHealth(healthData);
+      const activeMode = healthData?.mode || getExecutionMode();
+      setExecutionMode(activeMode);
+      if (activeMode === "local") {
+        setIsDemoData(true);
+      }
 
       let analysisData = null;
       if (triggerAnalyze) {
@@ -168,6 +176,29 @@ export function SecurityDataProvider({ children }) {
     [handleUploadCsvFile, showToast]
   );
 
+  const handleResetDemoData = useCallback(async () => {
+    setBusyAction(true);
+    try {
+      const res = await resetDemoWorkspace();
+      setAnalysis(res.analysis);
+      setSelectedMonth("all");
+      setGlobalSearch("");
+      setMarkedForReview(new Set());
+      setIsDemoData(true);
+      await refreshAll();
+      showToast(
+        "success",
+        res.mode === "local"
+          ? "Demo data reset in browser storage with fresh detection results."
+          : "Synthetic demo dataset reloaded and re-analyzed."
+      );
+    } catch (err) {
+      showToast("error", err?.message || "Failed to reset demo data.");
+    } finally {
+      setBusyAction(false);
+    }
+  }, [refreshAll, showToast]);
+
   const handleMarkAlertReviewed = useCallback(
     async (alertId, isRead = true) => {
       setBusyAction(true);
@@ -273,6 +304,8 @@ export function SecurityDataProvider({ children }) {
       busyAction,
       error,
       health,
+      executionMode,
+      isLocalMode: executionMode === "local",
       analysis,
       subscriptions,
       alerts,
@@ -301,6 +334,7 @@ export function SecurityDataProvider({ children }) {
       handleRunAnalysis,
       handleUploadCsvFile,
       handleLoadSampleDataset,
+      handleResetDemoData,
       handleMarkAlertReviewed,
       handleAddWhitelist,
       handleRemoveWhitelist,
@@ -310,6 +344,7 @@ export function SecurityDataProvider({ children }) {
       busyAction,
       error,
       health,
+      executionMode,
       analysis,
       subscriptions,
       alerts,
@@ -332,6 +367,7 @@ export function SecurityDataProvider({ children }) {
       handleRunAnalysis,
       handleUploadCsvFile,
       handleLoadSampleDataset,
+      handleResetDemoData,
       handleMarkAlertReviewed,
       handleAddWhitelist,
       handleRemoveWhitelist,

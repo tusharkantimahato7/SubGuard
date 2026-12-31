@@ -6,6 +6,7 @@ import {
   Bell,
   Calendar,
   CheckCircle2,
+  Cpu,
   FileBarChart2,
   LayoutDashboard,
   LogOut,
@@ -53,6 +54,7 @@ export function Layout({ children }) {
   const {
     alerts,
     subscriptions,
+    isLocalMode,
     globalSearch,
     setGlobalSearch,
     dateRange,
@@ -260,6 +262,15 @@ export function Layout({ children }) {
               <h1 className="truncate text-base font-semibold text-ink sm:text-lg">
                 {pageTitle}
               </h1>
+              {isLocalMode ? (
+                <span
+                  title="Running client-side detection engine with browser localStorage (no backend server required)"
+                  className="hidden shrink-0 items-center gap-1 rounded-md border border-accent/25 bg-accent-soft px-2 py-0.5 text-[11px] font-medium text-accent sm:inline-flex"
+                >
+                  <Cpu className="h-3 w-3" aria-hidden="true" />
+                  Local Browser Mode
+                </span>
+              ) : null}
             </div>
 
             <div className="flex items-center gap-2 sm:gap-3">
